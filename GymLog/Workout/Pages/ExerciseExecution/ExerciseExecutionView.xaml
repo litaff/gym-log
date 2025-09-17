@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymLog.Workout.Pages.ExerciseExecution.ExerciseExecutionView"
+             xmlns:execution="clr-namespace:GymLog.Workout.Pages.ExerciseExecution"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:behaviors="clr-namespace:GymLog.Behaviors"
+             x:DataType="execution:ExerciseExecutionViewModel"
+             x:Name="Page">
+    <VerticalStackLayout Margin="16">
+        <Border HorizontalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8"/>
+            </Border.StrokeShape>
+            <HorizontalStackLayout Margin="8"
+                                   Spacing="8">
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Reps}"
+                           Placeholder="REPS"
+                           HorizontalOptions="Center"
+                           WidthRequest="100"
+                           Keyboard="Numeric">
+                        <Entry.Behaviors>
+                            <behaviors:IntegerValidationBehavior/>
+                        </Entry.Behaviors>
+                    </Entry>
+                    <BoxView Style="{StaticResource Separator}" />
+                    <Entry Placeholder="WEIGHT [kg]"
+                           Text="{Binding Weight}"
+                           HorizontalOptions="Center"
+                           WidthRequest="100"
+                           Keyboard="Numeric"/>
+                </VerticalStackLayout>
+                <ImageButton Source="add_circle.svg"
+                             Aspect="AspectFit"
+                             HeightRequest="48"
+                             WidthRequest="48"
+                             CornerRadius="24"
+                             VerticalOptions="Center"
+                             HorizontalOptions="End"
+                             Command="{Binding AddSetCommand}">
+                    <ImageButton.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryDarkText}" />
+                    </ImageButton.Behaviors>
+                </ImageButton>
+            </HorizontalStackLayout>
+        </Border>
+        <Label Text="COMPLETE"
+               Margin="0,8,0,0"
+               FontSize="18"/>
+        <BoxView Style="{StaticResource Separator}"
+                 Margin="0,0,0,8"/>
+        <CollectionView ItemsSource="{Binding PerformedSets}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="execution:PerformedSetDto">
+                    <Label x:Name="Label">
+                        <Label.Text>
+                            <MultiBinding StringFormat="{}{0}. {1} reps @ {2} kg">
+                                <Binding Path="Index" />
+                                <Binding Path="Reps" />
+                                <Binding Path="Weight" />
+                            </MultiBinding>
+                        </Label.Text>
+                        <Label.Behaviors>
+                            <toolkit:TouchBehavior
+                                LongPressCommand="{Binding Source={x:Reference Name=Page}, Path=BindingContext.EditSetCommand}"
+                                LongPressCommandParameter="{Binding Source={x:Reference Name=Label}, Path=BindingContext}"
+                                LongPressDuration="500" />
+                        </Label.Behaviors>
+                    </Label>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentView>

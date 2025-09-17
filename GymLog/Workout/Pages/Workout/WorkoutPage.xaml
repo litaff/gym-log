@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymLog.Workout.Pages.Workout.WorkoutPage"
+             xmlns:workout="clr-namespace:GymLog.Workout.Pages.Workout"
+             xmlns:execution="clr-namespace:GymLog.Workout.Pages.ExerciseExecution"
+             xmlns:history="clr-namespace:GymLog.Workout.Pages.ExerciseHistory"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="workout:WorkoutPageViewModel"
+             x:Name="Page">
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="{StaticResource DarkGray}"/>
+    </ContentPage.Behaviors>
+
+    <Grid Margin="16"
+          RowDefinitions="*,64">
+        <CollectionView ItemsSource="{Binding History}"
+                        Grid.Row="0"
+                        VerticalScrollBarVisibility="Never">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="workout:WorkoutDto">
+                    <Border x:Name="Border">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Margin="8">
+                            <Label Text="{Binding Date}" />
+                            <BoxView Style="{StaticResource Separator}"/>
+                            <CollectionView ItemsSource="{Binding Exercises}">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="workout:HistoryExerciseDto">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Name}" />
+                                            <CollectionView ItemsSource="{Binding Sets}">
+                                                <CollectionView.ItemTemplate>
+                                                    <DataTemplate x:DataType="execution:PerformedSetDto">
+                                                        <Label>
+                                                            <Label.Text>
+                                                                <MultiBinding
+                                                                    StringFormat="{}{0}. {1} reps @ {2} kg">
+                                                                    <Binding Path="Index" />
+                                                                    <Binding Path="Reps" />
+                                                                    <Binding Path="Weight" />
+                                                                </MultiBinding>
+                                                            </Label.Text>
+                                                        </Label>
+                                                    </DataTemplate>
+                                                </CollectionView.ItemTemplate>
+                                            </CollectionView>
+                                            <BoxView Style="{StaticResource Separator}"
+                                                     IsVisible="{Binding NotLast}"/>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                            <Button Text="Continue"
+                                    Margin="0,4,0,0"
+                                    Command="{Binding Source={x:Reference Name=Page}, Path=BindingContext.ContinueWorkoutCommand}"
+                                    CommandParameter="{Binding Source={x:Reference Name=Border}, Path=BindingContext}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ImageButton Source="add_circle.svg"
+                     Aspect="AspectFit"
+                     HeightRequest="48"
+                     WidthRequest="48"
+                     CornerRadius="24"
+                     VerticalOptions="End"
+                     HorizontalOptions="End"
+                     Command="{Binding NewWorkoutCommand}"
+                     Grid.Row="1">
+            <ImageButton.Behaviors>
+                <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryDarkText}" />
+            </ImageButton.Behaviors>
+        </ImageButton>
+    </Grid>
+</ContentPage>

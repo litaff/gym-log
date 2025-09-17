@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               x:Class="GymLog.Workout.Pages.ExerciseExecution.SetEditPopup"
+               xmlns:execution="clr-namespace:GymLog.Workout.Pages.ExerciseExecution"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:behaviors="clr-namespace:GymLog.Behaviors"
+               x:DataType="execution:SetEditPopupViewModel"
+               BackgroundColor="{StaticResource DarkGray}"
+               Margin="0">
+    <HorizontalStackLayout Spacing="8">
+        <VerticalStackLayout>
+            <Entry Placeholder="REPS"
+                   HorizontalOptions="Center"
+                   WidthRequest="100"
+                   Keyboard="Numeric"
+                   Text="{Binding Reps}">
+                <Entry.Behaviors>
+                    <behaviors:IntegerValidationBehavior/>
+                </Entry.Behaviors>
+            </Entry>
+            <BoxView Style="{StaticResource Separator}" />
+            <Entry Placeholder="WEIGHT [kg]"
+                   HorizontalOptions="Center"
+                   WidthRequest="100"
+                   Keyboard="Numeric"
+                   Text="{Binding Weight}"/>
+        </VerticalStackLayout>
+        <VerticalStackLayout Spacing="8">
+            <ImageButton Source="tick_circle.svg"
+                         Aspect="AspectFit"
+                         HeightRequest="48"
+                         WidthRequest="48"
+                         CornerRadius="24"
+                         VerticalOptions="Center"
+                         HorizontalOptions="End"
+                         Clicked="ConfirmButtonClicked">
+                <ImageButton.Behaviors>
+                    <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryDarkText}" />
+                </ImageButton.Behaviors>
+            </ImageButton>
+            <ImageButton Source="close_circle.svg"
+                         Aspect="AspectFit"
+                         HeightRequest="48"
+                         WidthRequest="48"
+                         CornerRadius="24"
+                         VerticalOptions="Center"
+                         HorizontalOptions="End"
+                         Clicked="RemoveButtonClicked">
+                <ImageButton.Behaviors>
+                    <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryDarkText}" />
+                </ImageButton.Behaviors>
+            </ImageButton>
+        </VerticalStackLayout>
+    </HorizontalStackLayout>
+</toolkit:Popup>

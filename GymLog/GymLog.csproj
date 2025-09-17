@@ -3,6 +3,7 @@
     <PropertyGroup>
         <TargetFramework>net9.0-android</TargetFramework>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>
+        <AndroidMinSdkVersion>29</AndroidMinSdkVersion>
         <!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
         <!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
 
@@ -24,7 +25,7 @@
         <ApplicationTitle>GymLog</ApplicationTitle>
 
         <!-- App Identifier -->
-        <ApplicationId>com.companyname.gymlog</ApplicationId>
+        <ApplicationId>com.leejuke.gymlog</ApplicationId>
 
         <!-- Versions -->
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -35,22 +36,33 @@
 
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
-        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">29.0</SupportedOSPlatformVersion>
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
         <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
     </PropertyGroup>
 
+    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+      <AndroidPackageFormat>apk</AndroidPackageFormat>
+    </PropertyGroup>
+
     <ItemGroup>
         <!-- App Icon -->
-        <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4"/>
+        <MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#522546" BaseSize="128,128" ForegroundScale="0.55" TintColor="#f7374f"/>
 
         <!-- Splash Screen -->
-        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128"/>
+        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#2c2c2c" BaseSize="128,128"/>
 
         <!-- Images -->
         <MauiImage Include="Resources\Images\*"/>
-        <MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185"/>
+        <MauiImage Update="Resources\Images\setting_2.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\add_circle.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\tick_circle.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\close_circle.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\edit.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\folder.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\folder_add.svg" BaseSize="128,128"/>
+        <MauiImage Update="Resources\Images\arrow_right.svg" BaseSize="128,128"/>
 
         <!-- Custom Fonts -->
         <MauiFont Include="Resources\Fonts\*"/>
@@ -60,8 +72,26 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)"/>
+        <PackageReference Include="CardsView.Maui" Version="1.1.2" />
+        <PackageReference Include="CommunityToolkit.Maui" Version="12.2.0" />
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.90"/>
         <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.5"/>
+        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.90" />
+        <PackageReference Include="Sharpnado.Tabs.Maui" Version="3.2.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <MauiXaml Update="Workout\Pages\Workout\WorkoutPage.xaml">
+        <SubType>Designer</SubType>
+      </MauiXaml>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Workout\Pages\Workout\WorkoutPage.xaml.cs">
+        <DependentUpon>WorkoutPage.xaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
     </ItemGroup>
 
 </Project>

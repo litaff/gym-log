@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymLog.Workout.Pages.ExerciseHistory.ExerciseHistoryView"
+             xmlns:history="clr-namespace:GymLog.Workout.Pages.ExerciseHistory"
+             x:DataType="history:ExerciseHistoryViewModel"
+             xmlns:execution="clr-namespace:GymLog.Workout.Pages.ExerciseExecution">
+    <CollectionView ItemsSource="{Binding PerformedExercises}"
+                    Margin="16"
+                    VerticalScrollBarVisibility="Never">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="history:PerformedExerciseDto">
+                <Border x:Name="Border">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                        <VerticalStackLayout Margin="8">
+                            <Label Text="{Binding Date}" />
+                            <BoxView Style="{StaticResource Separator}"/>
+                            <CollectionView ItemsSource="{Binding Sets}">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="execution:PerformedSetDto">
+                                        <Label>
+                                            <Label.Text>
+                                                <MultiBinding
+                                                    StringFormat="{}{0}. {1} reps @ {2} kg">
+                                                    <Binding Path="Index" />
+                                                    <Binding Path="Reps" />
+                                                    <Binding Path="Weight" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentView>

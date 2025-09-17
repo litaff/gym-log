@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymLog.Workout.Pages.SelectedExercise.SelectedExercisePage"
+             xmlns:tabs="http://sharpnado.com"
+             xmlns:selected="clr-namespace:GymLog.Workout.Pages.SelectedExercise"
+             xmlns:panCardView="clr-namespace:PanCardView;assembly=PanCardView"
+             x:DataType="selected:SelectedExercisePageViewModel">
+    <Shell.TitleView>
+        <Label Text="{Binding ExerciseName}"
+               Style="{StaticResource ShellTitle}"/>
+    </Shell.TitleView>
+    
+    <Grid RowDefinitions="50,*">
+        <tabs:TabHostView Grid.Row="0"
+                          SelectedIndex="{Binding SelectedViewModelIndex, Mode=TwoWay}">
+            <tabs:TabHostView.Tabs>
+                <tabs:UnderlinedTabItem Label="EXERCISE" Style="{StaticResource UnderlinedTabItem}"/>
+                <tabs:UnderlinedTabItem Label="HISTORY" Style="{StaticResource UnderlinedTabItem}"/>
+            </tabs:TabHostView.Tabs>
+        </tabs:TabHostView>
+        <panCardView:CarouselView SelectedIndex="{Binding SelectedViewModelIndex, Mode=TwoWay}"
+                                  Grid.Row="1"
+                                  ItemsSource="{Binding Tabs}"
+                                  IsCyclical="False">
+            
+        </panCardView:CarouselView>
+    </Grid>
+</ContentPage>

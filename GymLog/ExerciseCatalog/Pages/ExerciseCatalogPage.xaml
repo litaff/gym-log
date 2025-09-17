@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:catalog="clr-namespace:GymLog.ExerciseCatalog.Pages"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="GymLog.ExerciseCatalog.Pages.ExerciseCatalogPage"
+             x:DataType="catalog:ExerciseCatalogPageViewModel"
+             x:Name="Page">
+    <Grid Margin="16"
+          RowDefinitions="*,Auto"
+          RowSpacing="16">
+        <CollectionView ItemsSource="{Binding CatalogEntries}"
+                        Grid.Row="0"
+                        VerticalScrollBarVisibility="Never">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="catalog:ExerciseCatalogDto">
+                    <Border x:Name="Border">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Grid Margin="8">
+                            <Label HorizontalOptions="Start"
+                                   VerticalOptions="Center"
+                                   Padding="8, 0, 0, 0">
+                                <Label.Text>
+                                    <x:Binding Path="Name">
+                                    </x:Binding>
+                                </Label.Text>
+                            </Label>
+                            <Grid WidthRequest="32"
+                                  HeightRequest="32"
+                                  HorizontalOptions="End">
+                                <ImageButton Source="edit.svg"
+                                             Aspect="AspectFit"
+                                             Command="{Binding Source={x:Reference Name=Page}, Path=ChangeCatalogEntry}"
+                                             CommandParameter="{Binding Source={x:Reference Name=Border}, Path=BindingContext}">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryDarkText}" />
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ImageButton Source="add_circle.svg"
+                     Aspect="AspectFit"
+                     HeightRequest="48"
+                     WidthRequest="48"
+                     CornerRadius="24"
+                     VerticalOptions="End"
+                     HorizontalOptions="End"
+                     Command="{Binding Source={x:Reference Name=Page}, Path=AddCatalogEntry}"
+                     Grid.Row="1">
+            <ImageButton.Behaviors>
+                <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryDarkText}" />
+            </ImageButton.Behaviors>
+        </ImageButton>
+    </Grid>
+</ContentPage>
