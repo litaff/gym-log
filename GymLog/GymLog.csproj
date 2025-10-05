@@ -48,10 +48,10 @@
 
     <ItemGroup>
         <!-- App Icon -->
-        <MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#522546" BaseSize="128,128" ForegroundScale="0.55" TintColor="#f7374f"/>
+        <MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#555568" BaseSize="128,128" ForegroundScale="0.55" TintColor="#e9efec"/>
 
         <!-- Splash Screen -->
-        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#2c2c2c" BaseSize="128,128"/>
+        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#211e20" BaseSize="128,128"/>
 
         <!-- Images -->
         <MauiImage Include="Resources\Images\*"/>

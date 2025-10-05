@@ -15,12 +15,12 @@
     -->
 
     <Color x:Key="Primary">#f7374f</Color>
-    <Color x:Key="PrimaryDark">#522546</Color>
-    <Color x:Key="PrimaryDarkText">#f7374f</Color>
+    <Color x:Key="PrimaryDark">#555568</Color>
+    <Color x:Key="PrimaryDarkText">#e9efec</Color>
     <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#f7374f</Color>
-    <Color x:Key="Tertiary">#88304e</Color>
-    <Color x:Key="DarkGray">#2c2c2c</Color>
+    <Color x:Key="SecondaryDarkText">#e9efec</Color>
+    <Color x:Key="Tertiary">#a0a08b</Color>
+    <Color x:Key="DarkGray">#211e20</Color>
 
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
