@@ -28,7 +28,7 @@ public class ExerciseHistoryViewModel
         foreach (var workout in workouts)
         {
             var exercise = workout.Exercises.Find(exercise => exercise.ExerciseKey == current.ExerciseKey);
-            if (exercise is null) return;
+            if (exercise is null) continue;
             if (workout.Date == workoutService.Current?.Date) continue;
             var catalog = await exerciseCatalogService.GetAsync(exercise.ExerciseKey);
             var dto = new PerformedExerciseDto(workout.Date, exercise.Sets, catalog is not null ? catalog.Name : exercise.ExerciseKey.ToString());
